@@ -1,0 +1,85 @@
+name: etcgithub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.obsidian.md'
+      - 'README.md'
+      - 'sync-readme.ps1'
+      - 'images/**'
+      - '.github/workflows/etcgithub.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'README.obsidian.md'
+      - 'README.md'
+      - 'sync-readme.ps1'
+      - 'images/**'
+      - '.github/workflows/etcgithub.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-readme:
+    name: Validate Obsidian/GitHub README sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate GitHub README from Obsidian source
+        shell: pwsh
+        run: '& ./sync-readme.ps1'
+
+      - name: Ensure README.md is synchronized
+        shell: bash
+        run: git diff --exit-code -- README.md
+
+      - name: Validate local image references
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $readmePath = Join-Path $PWD 'README.md'
+          $content = Get-Content -LiteralPath $readmePath -Raw -Encoding UTF8
+          if ($content -match '!\[\[') {
+            throw 'README.md contains Obsidian wiki image syntax.'
+          }
+
+          $insideCodeFence = $false
+          $missing = New-Object 'System.Collections.Generic.List[string]'
+          $invalid = New-Object 'System.Collections.Generic.List[string]'
+          foreach ($line in (Get-Content -LiteralPath $readmePath -Encoding UTF8)) {
+            if ($line -match '^\s*```') {
+              $insideCodeFence = -not $insideCodeFence
+              continue
+            }
+            if ($insideCodeFence) {
+              continue
+            }
+
+            foreach ($match in [regex]::Matches($line, '!\[[^\]]*\]\(([^)]+)\)')) {
+              $reference = $match.Groups[1].Value.Trim()
+              if ($reference -match '^(https?://|/)') {
+                continue
+              }
+              if ($reference -notmatch '^images/') {
+                $invalid.Add($reference)
+                continue
+              }
+              $imagePath = Join-Path $PWD ($reference -replace '/', [IO.Path]::DirectorySeparatorChar)
+              if (-not (Test-Path -LiteralPath $imagePath -PathType Leaf)) {
+                $missing.Add($reference)
+              }
+            }
+          }
+
+          if ($invalid.Count -gt 0) {
+            throw "Image references must use images/: $($invalid -join ', ')"
+          }
+          if ($missing.Count -gt 0) {
+            throw "Missing image files: $($missing -join ', ')"
+          }
+
+          Write-Host 'All rendered local image references are valid.'

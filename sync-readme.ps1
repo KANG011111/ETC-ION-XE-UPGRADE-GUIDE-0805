@@ -33,5 +33,6 @@ $content = $content -replace $localImagePattern, '${1}images/${2}${3}'
 
 $content = $content.Trim() + [Environment]::NewLine
 
-Set-Content -LiteralPath $destinationPath -Value $content -Encoding UTF8
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText($destinationPath, $content, $utf8NoBom)
 Write-Host "Generated GitHub README: $destinationPath"
