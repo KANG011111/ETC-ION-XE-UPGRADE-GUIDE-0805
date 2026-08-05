@@ -1,4 +1,4 @@
-# ETC Ion Xe 升版與降版完整教學
+﻿# ETC Ion Xe 升版與降版完整教學
 
 ETC Ion Xe 使用 Eos Family 控台軟體。這篇教學會整理版本確認、Show File 備份、軟體下載、USB 安裝、升版、降版，以及完成後的檢查流程。
 
@@ -81,9 +81,10 @@ Settings > General > Software Update
 1. 選擇準備安裝的新版 Eos 軟體。
 ![選擇版本](images/10.jpg)
 2. 再次確認版本號與檔案名稱。
-![確定版本號](11.jpg)
+![確定版本號](images/11.jpg)
 3. 按下 `Install`。
 4. 等待安裝完成。
+![安裝進度條](images/11Snipaste_2026-08-05_14-50-54.jpg)
 5. 安裝期間不要拔除 USB 或關閉控台電源。
 6. 完成後依畫面指示重新啟動。
 

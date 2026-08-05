@@ -87,8 +87,10 @@ Settings > General > Software Update
 1. 選擇準備安裝的新版 Eos 軟體。
 ![選擇版本](images/10.jpg)
 2. 再次確認版本號與檔案名稱。
+![確定版本號](images/11.jpg)
 3. 按下 `Install`。
 4. 等待安裝完成。
+![安裝進度條](images/11Snipaste_2026-08-05_14-50-54.jpg)
 5. 安裝期間不要拔除 USB 或關閉控台電源。
 6. 完成後依畫面指示重新啟動。
 
