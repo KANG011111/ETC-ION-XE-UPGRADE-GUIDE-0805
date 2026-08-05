@@ -74,12 +74,14 @@ Settings > General > Software Update
 ![Shell 路徑](images/8.jpg)
 ![Eos Configuration Utility Shell](images/9.jpg)
 
+系統會掃描 USB 與控台內已保存的安裝程式。
 
 ## 七、執行升版
 
 1. 選擇準備安裝的新版 Eos 軟體。
-
+![選擇版本](images/10.jpg)
 2. 再次確認版本號與檔案名稱。
+![確定版本號](11.jpg)
 3. 按下 `Install`。
 4. 等待安裝完成。
 5. 安裝期間不要拔除 USB 或關閉控台電源。

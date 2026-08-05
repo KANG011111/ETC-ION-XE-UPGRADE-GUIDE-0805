@@ -85,6 +85,7 @@ Settings > General > Software Update
 ## 七、執行升版
 
 1. 選擇準備安裝的新版 Eos 軟體。
+![選擇版本](images/10.jpg)
 2. 再次確認版本號與檔案名稱。
 3. 按下 `Install`。
 4. 等待安裝完成。
