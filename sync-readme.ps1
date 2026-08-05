@@ -31,7 +31,8 @@ $content = $content -replace '!\[\[([^\]]+\.(?:jpg|jpeg|png|gif))\]\]', '![åœ–ç‰
 $localImagePattern = '(!\[[^\]]*\]\()(?!(?:https?://|/|images/))([^\)\r\n]+\.(?:jpg|jpeg|png|gif))(\))'
 $content = $content -replace $localImagePattern, '${1}images/${2}${3}'
 
-$content = $content.Trim() + [Environment]::NewLine
+$content = $content -replace '\r\n?', "`n"
+$content = $content.Trim() + "`n"
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllText($destinationPath, $content, $utf8NoBom)
